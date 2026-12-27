@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silver-palace-gacha"
+version = "1.0.0"
+description = "《白银之城》本机抽卡统计与多账号档案工具"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "cryptography>=41.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "Pillow>=10.0.0",
+]
+package = [
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+silver-palace-gacha = "app:main"
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+include = ["sp_gacha*"]
