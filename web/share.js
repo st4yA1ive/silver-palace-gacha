@@ -554,6 +554,7 @@
       }
     }
     if (mode === "calendar") {
+      urls.add(OFFICIAL.motiveFrame);
       for (const pool of payload.calendarPools.filter(visible)) {
         for (const block of pool.blocks) {
           urls.add(block.artSrc);
@@ -1580,8 +1581,8 @@
     const DPR = 2;
     const PAD = 44;
     const INNER_W = W - PAD * 2; // 992
-    const COL_GAP = 24;
-    const COL_W = (INNER_W - COL_GAP) / 2; // 484
+    const COL_GAP = 38;
+    const COL_W = (INNER_W - COL_GAP) / 2; // 477
     const uidLine = maskUidText(payload.account, options.hideUid);
 
     const allCalPools = (payload.calendarPools || []).filter(
@@ -1678,6 +1679,7 @@
     });
 
     const goldFrame = imgs.get(OFFICIAL.goldFrame);
+    const motiveFrame = imgs.get(OFFICIAL.motiveFrame);
     const avFrame = imgs.get(OFFICIAL.avatarFrame);
 
     let y = sumY + summaryH + 22;
@@ -1689,7 +1691,15 @@
         const cx = PAD + (isSolo ? 0 : cIdx * (COL_W + COL_GAP));
         const cy = y;
 
-        fillRoundRect(ctx, cx, cy, cw, rowH, 6, pal.card);
+        fillRoundRect(
+          ctx,
+          cp.isMotive ? cx + 2 : cx,
+          cp.isMotive ? cy + 2 : cy,
+          cp.isMotive ? cw - 4 : cw,
+          cp.isMotive ? rowH - 4 : rowH,
+          6,
+          pal.card
+        );
 
         // Pool header bar
         const ix = cx + 22;
@@ -1896,7 +1906,16 @@
           by += bh + 12;
         });
 
-        if (goldFrame) {
+        if (cp.isMotive && motiveFrame) {
+          ctx.save();
+          if (pal.isPaper) {
+            ctx.shadowColor = "rgba(17, 23, 38, 0.36)";
+            ctx.shadowBlur = 3;
+            ctx.shadowOffsetY = 1;
+          }
+          drawNineSlice(ctx, motiveFrame, [225, 101, 342, 268], cx, cy, cw, rowH, 0.20, [70, 16, 0, 115], pal.isPaper ? 0.94 : 0.98);
+          ctx.restore();
+        } else if (goldFrame) {
           drawNineSlice(ctx, goldFrame, [352, 292, 319, 214], cx, cy, cw, rowH, 0.34, [40, 39, 15, 38], pal.isPaper ? 0.88 : 0.92);
         }
       });

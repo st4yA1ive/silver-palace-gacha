@@ -1384,7 +1384,7 @@
     track.replaceChildren();
     for (const pool of state.view.calendarPools) {
       const { poolId: pid, isMotive } = pool;
-      const card = el("article", `cal-col-card frame-gold-9slice${isMotive ? " is-motive" : ""}`);
+      const card = el("article", `cal-col-card ${isMotive ? "frame-motive-9slice is-motive" : "frame-gold-9slice"}`);
       const inner = el("div", "cal-col-inner");
       const bar = el("div", "cal-col-bar");
       const title = el("div", "cal-col-title-wrap");
